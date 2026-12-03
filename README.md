@@ -1,5 +1,11 @@
 # Global Festival Impact Analyzer
 
+
+**Live demo:** [Open Festival Coverage Explorer](https://rybnd.github.io/Global-Festival-Impact-Analyzer/)
+
+> The displayed counts are read from this repository's CSV. They measure matching news rows and mentions, not economic impact.
+
+
 Analyze festival-related coverage in Indian financial news.
 
 - **Dataset:** Indian Financial News Articles (2003–2020), 50,000 rows in the committed CSV
