@@ -13,7 +13,7 @@ Analyze festival-related coverage in Indian financial news.
 
 ## Interactive visual demo
 
-Open [demo/index.html](demo/index.html) in a browser. It works offline and shows precomputed values from the complete CSV, an annual chart, festival ranking, and searchable matching rows.
+Open the [hosted Festival Coverage Explorer](https://rybnd.github.io/Global-Festival-Impact-Analyzer/) or [demo/index.html](demo/index.html) in a browser. Festival, year, and text filters update the visible article rows, counts, rankings, and annual chart; selecting a year highlights its bar. Clear filters restores the full dataset view.
 
 The demo uses case-insensitive whole-word matching in titles and descriptions: **26 matching dataset rows and 27 festival mentions**. The notebook currently uses substring matching, which can produce different counts (for example, “Holi” can also match “holiday”). These values describe news coverage; they do not establish festival spending or economic impact.
 
