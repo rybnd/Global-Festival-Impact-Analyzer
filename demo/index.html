@@ -20,8 +20,9 @@ function filtered(){const f=$('festival').value,y=$('year').value,q=$('query').v
 function render(){
 const f=$('festival').value,y=$('year').value,q=$('query').value.trim().toLowerCase(),ys=D.years;
 const matchesQuery=a=>!q||(a.title+' '+a.description).toLowerCase().includes(q);
-const yearRows=D.articles.filter(matchesQuery);
-const values=ys.map(yr=>yearRows.filter(a=>a.year===yr&&(f==='all'||a.festivals.includes(f))).length),max=Math.max(1,...values);
+const yearRows=D.articles.filter(a=>(y==='all'||String(a.year)===y)&&matchesQuery(a));
+const chartRows=D.articles.filter(matchesQuery);
+const values=ys.map(yr=>chartRows.filter(a=>a.year===yr&&(f==='all'||a.festivals.includes(f))).length),max=Math.max(1,...values);
 $('chart').innerHTML=ys.map((yr,i)=>'<div class="barwrap '+(y===String(yr)?'selected':'')+'" title="'+yr+': '+values[i]+' matching rows; click to select this year" data-year="'+yr+'"><div class="barvalue">'+values[i]+'</div><div class="bar" style="height:'+Math.max(values[i]?4:1,values[i]/max*155)+'px"></div><div class="barlabel">'+yr+'</div></div>').join('');
 Array.from($('chart').children).forEach(el=>el.onclick=()=>{$('year').value=$('year').value===el.dataset.year?'all':el.dataset.year;render()});
 $('chartNote').textContent=(f==='all'?'All festivals':'Festival: '+f)+' · '+(y==='all'?'all years shown':'selected year highlighted: '+y);
